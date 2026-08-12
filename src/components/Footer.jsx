@@ -42,7 +42,7 @@ export default function Footer() {
                 boxShadow: 'var(--shadow-sm)'
               }}>
                 <img
-                  src="/icon.png"
+                  src="./icon.png"
                   alt="تطبيق متين"
                   style={{
                     width: '100%',

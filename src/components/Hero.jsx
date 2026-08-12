@@ -6,8 +6,8 @@ import { Sparkles, Mic, BookOpen, Repeat, ShieldCheck, CheckCircle2 } from 'luci
 export default function Hero() {
   const theme = useTheme();
   const heroImage = theme === 'dark'
-    ? '/screenshots/dark/home.jpeg'
-    : '/screenshots/home.jpeg';
+    ? './screenshots/dark/home.jpeg'
+    : './screenshots/home.jpeg';
   return (
     <section id="hero" className="section" style={{
       background: 'var(--gradient-welcome)',

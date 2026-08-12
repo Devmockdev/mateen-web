@@ -44,7 +44,7 @@ export default function Header() {
             boxShadow: 'var(--shadow-sm)'
           }}>
             <img
-              src="/icon.png"
+              src="./icon.png"
               alt="شعار تطبيق متين"
               style={{
                 width: '100%',

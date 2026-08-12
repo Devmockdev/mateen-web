@@ -16,7 +16,7 @@ export default function InteractiveSpotlight() {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [quizSubmitted, setQuizSubmitted] = useState(false);
 
-  const audioUrl = "/001.mp3";
+  const audioUrl = "./001.mp3";
 
   const togglePlay = () => {
     if (!audioRef.current) return;
