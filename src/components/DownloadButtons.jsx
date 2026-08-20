@@ -33,7 +33,7 @@ export default function DownloadButtons({ className = '', size = 'medium' }) {
 
       {/* Active iOS Link */}
       <a
-        href="https://apps.apple.com/us/app/%D9%85%D8%AA%D9%8A%D9%86-%D9%85%D8%AA%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF-%D9%88%D8%AD%D9%81%D8%B8%D9%87%D8%A7/id6801412747"
+        href="https://apps.apple.com/us/app/id6801412747"
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn-secondary"
