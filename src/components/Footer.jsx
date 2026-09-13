@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import DownloadButtons from './DownloadButtons';
-import PrivacyModal from './PrivacyModal';
 import { Mail, Instagram, Heart, ArrowUp } from 'lucide-react';
 
-export default function Footer() {
-  const [privacyOpen, setPrivacyOpen] = useState(false);
+export default function Footer({ onNavigateToPrivacy }) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -125,12 +123,18 @@ export default function Footer() {
                 <a href="#screenshots" style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>معاينة الواجهات</a>
               </li>
               <li>
-                <button
-                  onClick={() => setPrivacyOpen(true)}
-                  style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', padding: 0, textAlign: 'right' }}
+                <a
+                  href="#/privacy"
+                  onClick={(e) => {
+                    if (onNavigateToPrivacy) {
+                      e.preventDefault();
+                      onNavigateToPrivacy();
+                    }
+                  }}
+                  style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}
                 >
                   سياسة الخصوصية
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -178,9 +182,6 @@ export default function Footer() {
           </button>
         </div>
       </div>
-
-      {/* Privacy Policy Dialog */}
-      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </footer>
   );
 }

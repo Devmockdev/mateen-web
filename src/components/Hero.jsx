@@ -62,6 +62,10 @@ export default function Hero() {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', fontWeight: 600 }}>
               <CheckCircle2 size={18} color="var(--color-primary)" />
+              <span>مستكشف أحكام التجويد الـ٢٧ بأمثلة حية وإحصاءات دقيقة</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', fontWeight: 600 }}>
+              <CheckCircle2 size={18} color="var(--color-primary)" />
               <span>أشهر متون التجويد (تحفة الأطفال، الجزرية، الشاطبية)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', fontWeight: 600 }}>

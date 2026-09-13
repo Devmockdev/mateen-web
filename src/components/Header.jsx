@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
-import { Play, Menu, X, BookOpen } from 'lucide-react';
+import { Play, Menu, X, ArrowRight } from 'lucide-react';
 
-export default function Header() {
+export default function Header({ currentPage = 'home', onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -13,6 +13,27 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleLinkClick = (e, targetHash) => {
+    if (currentPage === 'privacy') {
+      e.preventDefault();
+      if (onNavigate) onNavigate('home');
+      if (targetHash) {
+        setTimeout(() => {
+          const el = document.querySelector(targetHash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    }
+    setMobileMenuOpen(false);
+  };
+
+  const handleLogoClick = (e) => {
+    if (currentPage === 'privacy') {
+      e.preventDefault();
+      if (onNavigate) onNavigate('home');
+    }
+  };
 
   return (
     <header
@@ -31,7 +52,11 @@ export default function Header() {
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Brand Logo & Name */}
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}>
+        <a 
+          href="#" 
+          onClick={handleLogoClick}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}
+        >
           <div style={{
             width: '40px',
             height: '40px',
@@ -70,13 +95,37 @@ export default function Header() {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-          <a href="#hero" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الرئيسية</a>
-          <a href="#core-idea" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>رؤية التطبيق</a>
-          <a href="#features" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>المميزات</a>
-          <a href="#spotlight" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>التجربة التفاعلية</a>
-          <a href="#screenshots" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>لقطات من التطبيق</a>
-          <a href="#footer" style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>تواصل معنا</a>
+        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+          {currentPage === 'privacy' ? (
+            <button
+              onClick={() => onNavigate && onNavigate('home')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                color: 'var(--color-primary)',
+                fontWeight: 700,
+                fontSize: '1rem',
+                cursor: 'pointer'
+              }}
+            >
+              <ArrowRight size={18} />
+              <span>العودة إلى الصفحة الرئيسية</span>
+            </button>
+          ) : (
+            <>
+              <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الرئيسية</a>
+              <a href="#core-idea" onClick={(e) => handleLinkClick(e, '#core-idea')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>رؤية التطبيق</a>
+              <a href="#tajweed-rules" onClick={(e) => handleLinkClick(e, '#tajweed-rules')} style={{ color: 'var(--color-text-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <span>أحكام التجويد</span>
+                <span style={{ fontSize: '0.65rem', backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)', padding: '0.1rem 0.4rem', borderRadius: '999px', fontWeight: 700 }}>جديد</span>
+              </a>
+              <a href="#features" onClick={(e) => handleLinkClick(e, '#features')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>المميزات</a>
+              <a href="#spotlight" onClick={(e) => handleLinkClick(e, '#spotlight')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>التجربة التفاعلية</a>
+              <a href="#screenshots" onClick={(e) => handleLinkClick(e, '#screenshots')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>لقطات من التطبيق</a>
+              <a href="#footer" onClick={(e) => handleLinkClick(e, '#footer')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>تواصل معنا</a>
+            </>
+          )}
         </nav>
 
         {/* Action Controls */}
@@ -124,12 +173,36 @@ export default function Header() {
           flexDirection: 'column',
           gap: '1rem'
         }}>
-          <a href="#hero" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>الرئيسية</a>
-          <a href="#core-idea" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>رؤية التطبيق</a>
-          <a href="#features" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>المميزات</a>
-          <a href="#spotlight" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>التجربة التفاعلية</a>
-          <a href="#screenshots" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>لقطات من التطبيق</a>
-          <a href="#footer" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '1.1rem', fontWeight: 600 }}>تواصل معنا</a>
+          {currentPage === 'privacy' ? (
+            <button
+              onClick={() => { setMobileMenuOpen(false); if (onNavigate) onNavigate('home'); }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: 'var(--color-primary)',
+                fontWeight: 700,
+                fontSize: '1.1rem',
+                textAlign: 'right'
+              }}
+            >
+              <ArrowRight size={20} />
+              <span>العودة إلى الصفحة الرئيسية</span>
+            </button>
+          ) : (
+            <>
+              <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>الرئيسية</a>
+              <a href="#core-idea" onClick={(e) => handleLinkClick(e, '#core-idea')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>رؤية التطبيق</a>
+              <a href="#tajweed-rules" onClick={(e) => handleLinkClick(e, '#tajweed-rules')} style={{ fontSize: '1.1rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <span>أحكام التجويد الـ٢٧</span>
+                <span style={{ fontSize: '0.7rem', backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)', padding: '0.1rem 0.5rem', borderRadius: '999px', fontWeight: 700 }}>جديد</span>
+              </a>
+              <a href="#features" onClick={(e) => handleLinkClick(e, '#features')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>المميزات</a>
+              <a href="#spotlight" onClick={(e) => handleLinkClick(e, '#spotlight')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>التجربة التفاعلية</a>
+              <a href="#screenshots" onClick={(e) => handleLinkClick(e, '#screenshots')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>لقطات من التطبيق</a>
+              <a href="#footer" onClick={(e) => handleLinkClick(e, '#footer')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>تواصل معنا</a>
+            </>
+          )}
         </div>
       )}
 
