@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
-import { Play, Menu, X, ArrowRight } from 'lucide-react';
+import { Play, Menu, X, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function Header({ currentPage = 'home', onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,37 +14,47 @@ export default function Header({ currentPage = 'home', onNavigate }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = (e, targetHash) => {
-    if (currentPage === 'privacy') {
+  const handleHomeAnchorClick = (e, targetHash) => {
+    if (currentPage !== 'home') {
       e.preventDefault();
-      if (onNavigate) onNavigate('home');
-      if (targetHash) {
-        setTimeout(() => {
-          const el = document.querySelector(targetHash);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
-      }
+      if (onNavigate) onNavigate('home', targetHash);
     }
     setMobileMenuOpen(false);
   };
 
+  const handleSalawatAnchorClick = (e, targetHash) => {
+    e.preventDefault();
+    const el = document.querySelector(targetHash);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  };
+
+  const handlePageLinkClick = (e, page) => {
+    e.preventDefault();
+    if (onNavigate) onNavigate(page);
+    setMobileMenuOpen(false);
+  };
+
   const handleLogoClick = (e) => {
-    if (currentPage === 'privacy') {
+    if (currentPage !== 'home') {
       e.preventDefault();
       if (onNavigate) onNavigate('home');
     }
+    setMobileMenuOpen(false);
   };
 
   return (
     <header
+      className={isScrolled ? 'glass-panel' : ''}
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 1000,
         transition: 'all var(--transition-normal)',
-        backgroundColor: isScrolled ? 'rgba(var(--color-container), 0.85)' : 'transparent',
-        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: isScrolled ? 'blur(16px)' : 'none',
+        backgroundColor: isScrolled ? undefined : 'transparent',
+        borderTop: 'none',
+        borderLeft: 'none',
+        borderRight: 'none',
         borderBottom: isScrolled ? '1px solid var(--color-border)' : '1px solid transparent',
         boxShadow: isScrolled ? 'var(--shadow-sm)' : 'none',
         padding: isScrolled ? '0.75rem 0' : '1.25rem 0'
@@ -52,8 +62,8 @@ export default function Header({ currentPage = 'home', onNavigate }) {
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Brand Logo & Name */}
-        <a 
-          href="#" 
+        <a
+          href="/"
           onClick={handleLogoClick}
           style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}
         >
@@ -69,7 +79,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
             boxShadow: 'var(--shadow-sm)'
           }}>
             <img
-              src="./icon.png"
+              src="/icon.png"
               alt="شعار تطبيق متين"
               style={{
                 width: '100%',
@@ -95,7 +105,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+        <nav className="desktop-nav" aria-label="التنقل الرئيسي" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           {currentPage === 'privacy' ? (
             <button
               onClick={() => onNavigate && onNavigate('home')}
@@ -112,18 +122,36 @@ export default function Header({ currentPage = 'home', onNavigate }) {
               <ArrowRight size={18} />
               <span>العودة إلى الصفحة الرئيسية</span>
             </button>
+          ) : currentPage === 'salawat' ? (
+            <>
+              <a href="/" onClick={(e) => handlePageLinkClick(e, 'home')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الرئيسية</a>
+              <a href="#salawat-about" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-about')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>عن المبادرة</a>
+              <a href="#salawat-schedule" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-schedule')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الموعد الأسبوعي</a>
+              <a href="#salawat-steps" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-steps')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>كيف تشارك</a>
+              <a href="#salawat-share" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-share')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>انشر الخير</a>
+            </>
           ) : (
             <>
-              <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الرئيسية</a>
-              <a href="#core-idea" onClick={(e) => handleLinkClick(e, '#core-idea')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>رؤية التطبيق</a>
-              <a href="#tajweed-rules" onClick={(e) => handleLinkClick(e, '#tajweed-rules')} style={{ color: 'var(--color-text-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                <span>أحكام التجويد</span>
-                <span style={{ fontSize: '0.65rem', backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)', padding: '0.1rem 0.4rem', borderRadius: '999px', fontWeight: 700 }}>جديد</span>
+              <a href="#hero" onClick={(e) => handleHomeAnchorClick(e, '#hero')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>الرئيسية</a>
+              <a
+                href="/salawat"
+                onClick={(e) => handlePageLinkClick(e, 'salawat')}
+                style={{
+                  color: 'var(--color-primary)',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem'
+                }}
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                <span>معًا نُصلّي عليه ﷺ</span>
               </a>
-              <a href="#features" onClick={(e) => handleLinkClick(e, '#features')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>المميزات</a>
-              <a href="#spotlight" onClick={(e) => handleLinkClick(e, '#spotlight')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>التجربة التفاعلية</a>
-              <a href="#screenshots" onClick={(e) => handleLinkClick(e, '#screenshots')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>لقطات من التطبيق</a>
-              <a href="#footer" onClick={(e) => handleLinkClick(e, '#footer')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>تواصل معنا</a>
+              <a href="#tajweed-rules" onClick={(e) => handleHomeAnchorClick(e, '#tajweed-rules')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>أحكام التجويد</a>
+              <a href="#features" onClick={(e) => handleHomeAnchorClick(e, '#features')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>المميزات</a>
+              <a href="#spotlight" onClick={(e) => handleHomeAnchorClick(e, '#spotlight')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>التجربة التفاعلية</a>
+              <a href="#screenshots" onClick={(e) => handleHomeAnchorClick(e, '#screenshots')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>لقطات من التطبيق</a>
+              <a href="#footer" onClick={(e) => handleHomeAnchorClick(e, '#footer')} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>تواصل معنا</a>
             </>
           )}
         </nav>
@@ -148,6 +176,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="القائمة الرئيسية"
+            aria-expanded={mobileMenuOpen}
             style={{
               padding: '0.5rem',
               color: 'var(--color-text-primary)'
@@ -189,29 +218,46 @@ export default function Header({ currentPage = 'home', onNavigate }) {
               <ArrowRight size={20} />
               <span>العودة إلى الصفحة الرئيسية</span>
             </button>
+          ) : currentPage === 'salawat' ? (
+            <>
+              <a href="/" onClick={(e) => handlePageLinkClick(e, 'home')} style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <ArrowRight size={18} />
+                <span>الصفحة الرئيسية لتطبيق متين</span>
+              </a>
+              <a href="#salawat-about" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-about')} style={{ fontSize: '1.05rem', fontWeight: 600 }}>عن المبادرة</a>
+              <a href="#salawat-schedule" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-schedule')} style={{ fontSize: '1.05rem', fontWeight: 600 }}>الموعد الأسبوعي</a>
+              <a href="#salawat-steps" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-steps')} style={{ fontSize: '1.05rem', fontWeight: 600 }}>كيف تشارك معنا؟</a>
+              <a href="#salawat-share" onClick={(e) => handleSalawatAnchorClick(e, '#salawat-share')} style={{ fontSize: '1.05rem', fontWeight: 600 }}>انشر الخير</a>
+            </>
           ) : (
             <>
-              <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>الرئيسية</a>
-              <a href="#core-idea" onClick={(e) => handleLinkClick(e, '#core-idea')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>رؤية التطبيق</a>
-              <a href="#tajweed-rules" onClick={(e) => handleLinkClick(e, '#tajweed-rules')} style={{ fontSize: '1.1rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span>أحكام التجويد الـ٢٧</span>
-                <span style={{ fontSize: '0.7rem', backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)', padding: '0.1rem 0.5rem', borderRadius: '999px', fontWeight: 700 }}>جديد</span>
+              <a href="#hero" onClick={(e) => handleHomeAnchorClick(e, '#hero')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>الرئيسية</a>
+              <a
+                href="/salawat"
+                onClick={(e) => handlePageLinkClick(e, 'salawat')}
+                style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+              >
+                <Sparkles size={16} aria-hidden="true" />
+                <span>مبادرة معًا نُصلّي عليه ﷺ</span>
+                <span style={{ fontSize: '0.7rem', backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)', padding: '0.1rem 0.5rem', borderRadius: '999px', fontWeight: 700 }}>أسبوعية</span>
               </a>
-              <a href="#features" onClick={(e) => handleLinkClick(e, '#features')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>المميزات</a>
-              <a href="#spotlight" onClick={(e) => handleLinkClick(e, '#spotlight')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>التجربة التفاعلية</a>
-              <a href="#screenshots" onClick={(e) => handleLinkClick(e, '#screenshots')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>لقطات من التطبيق</a>
-              <a href="#footer" onClick={(e) => handleLinkClick(e, '#footer')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>تواصل معنا</a>
+              <a href="#core-idea" onClick={(e) => handleHomeAnchorClick(e, '#core-idea')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>رؤية التطبيق</a>
+              <a href="#tajweed-rules" onClick={(e) => handleHomeAnchorClick(e, '#tajweed-rules')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>أحكام التجويد الـ٢٧</a>
+              <a href="#features" onClick={(e) => handleHomeAnchorClick(e, '#features')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>المميزات</a>
+              <a href="#spotlight" onClick={(e) => handleHomeAnchorClick(e, '#spotlight')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>التجربة التفاعلية</a>
+              <a href="#screenshots" onClick={(e) => handleHomeAnchorClick(e, '#screenshots')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>لقطات من التطبيق</a>
+              <a href="#footer" onClick={(e) => handleHomeAnchorClick(e, '#footer')} style={{ fontSize: '1.1rem', fontWeight: 600 }}>تواصل معنا</a>
             </>
           )}
         </div>
       )}
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 980px) {
           .desktop-nav { display: none !important; }
           .header-cta { display: none !important; }
         }
-        @media (min-width: 901px) {
+        @media (min-width: 981px) {
           .mobile-menu-btn { display: none !important; }
         }
       `}</style>

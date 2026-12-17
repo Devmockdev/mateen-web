@@ -1,12 +1,26 @@
 import React from 'react';
 import DownloadButtons from './DownloadButtons';
-import { Mail, Instagram, Heart, ArrowUp } from 'lucide-react';
+import { Mail, Instagram, ArrowUp } from 'lucide-react';
 
-export default function Footer({ onNavigateToPrivacy }) {
+export default function Footer({ currentPage = 'home', onNavigate, onNavigateToPrivacy }) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHomeAnchor = (e, hash) => {
+    if (currentPage !== 'home' && onNavigate) {
+      e.preventDefault();
+      onNavigate('home', hash);
+    }
+  };
+
+  const handlePageNav = (e, page) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(page);
+    }
   };
 
   return (
@@ -40,7 +54,7 @@ export default function Footer({ onNavigateToPrivacy }) {
                 boxShadow: 'var(--shadow-sm)'
               }}>
                 <img
-                  src="./icon.png"
+                  src="/icon.png"
                   alt="تطبيق متين"
                   style={{
                     width: '100%',
@@ -111,20 +125,29 @@ export default function Footer({ onNavigateToPrivacy }) {
             <h4 style={{ fontSize: '1.1rem', marginBottom: '1.25rem', color: 'var(--color-text-primary)' }}>روابط سريعة</h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <li>
-                <a href="#hero" style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>الرئيسية</a>
-              </li>
-              <li>
-                <a href="#core-idea" style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>عن التطبيق ورؤيته</a>
-              </li>
-              <li>
-                <a href="#features" style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>مميزات متين</a>
-              </li>
-              <li>
-                <a href="#screenshots" style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>معاينة الواجهات</a>
+                <a href="/#hero" onClick={(e) => handleHomeAnchor(e, '#hero')} style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>الرئيسية</a>
               </li>
               <li>
                 <a
-                  href="#/privacy"
+                  href="/salawat"
+                  onClick={(e) => handlePageNav(e, 'salawat')}
+                  style={{ color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.95rem' }}
+                >
+                  مبادرة معًا نُصلّي عليه ﷺ
+                </a>
+              </li>
+              <li>
+                <a href="/#core-idea" onClick={(e) => handleHomeAnchor(e, '#core-idea')} style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>عن التطبيق ورؤيته</a>
+              </li>
+              <li>
+                <a href="/#features" onClick={(e) => handleHomeAnchor(e, '#features')} style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>مميزات متين</a>
+              </li>
+              <li>
+                <a href="/#screenshots" onClick={(e) => handleHomeAnchor(e, '#screenshots')} style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>معاينة الواجهات</a>
+              </li>
+              <li>
+                <a
+                  href="/privacy.html"
                   onClick={(e) => {
                     if (onNavigateToPrivacy) {
                       e.preventDefault();
